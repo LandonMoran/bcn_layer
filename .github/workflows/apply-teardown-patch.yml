@@ -13,7 +13,7 @@ jobs:
           fetch-depth: 0
       - name: Patch bcn_layer.cpp
         run: |
-          python3 .github/scripts/patch_teardown.py
+          curl -fsSL https://raw.githubusercontent.com/LandonMoran/bcn_layer/main/.github/scripts/patch_teardown.py | python3 -
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/bcn_layer.cpp
